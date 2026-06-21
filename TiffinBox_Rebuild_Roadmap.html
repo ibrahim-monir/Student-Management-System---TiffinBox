@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TiffinBox — React + Laravel Rebuild Roadmap</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f6fb;
+      color: #1e293b;
+      padding: 40px 20px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    /* Header */
+    .header {
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+      border-radius: 16px;
+      padding: 40px 48px;
+      margin-bottom: 36px;
+    }
+    .header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+    .header .subtitle { font-size: 1rem; opacity: 0.85; margin-bottom: 20px; }
+    .header .meta { display: flex; gap: 24px; flex-wrap: wrap; }
+    .header .meta span {
+      background: rgba(255,255,255,0.15);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+    }
+
+    /* Tech Stack */
+    .section { margin-bottom: 36px; }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #1e3a5f;
+      border-left: 4px solid #2563eb;
+      padding-left: 14px;
+      margin-bottom: 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    thead th {
+      background: #1e3a5f;
+      color: white;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    tbody td {
+      padding: 11px 16px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    tbody tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: #f8fafc; }
+    td:first-child { font-weight: 600; color: #374151; width: 30%; }
+
+    /* Phase Cards */
+    .phase-card {
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .phase-header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 24px;
+      background: linear-gradient(135deg, #1e3a5f, #2563eb);
+      color: white;
+    }
+    .phase-number {
+      background: rgba(255,255,255,0.2);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+    .phase-header h3 { font-size: 1rem; font-weight: 700; }
+    .phase-header .duration {
+      margin-left: auto;
+      background: rgba(255,255,255,0.2);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .phase-body { padding: 20px 24px; }
+    .sub-section { margin-bottom: 16px; }
+    .sub-section:last-child { margin-bottom: 0; }
+    .sub-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #2563eb;
+      margin-bottom: 10px;
+    }
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.87rem;
+      color: #374151;
+      padding: 5px 0;
+      border-bottom: 1px dashed #f1f5f9;
+    }
+    .checklist li:last-child { border-bottom: none; }
+    .checklist li::before {
+      content: '';
+      width: 16px;
+      height: 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 4px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Summary Table */
+    .summary-table thead th:nth-child(1) { width: 4%; }
+    .summary-table thead th:nth-child(4) { width: 15%; }
+    .summary-table tbody td { vertical-align: top; }
+    .badge {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    /* Timeline */
+    .timeline-cards { display: flex; gap: 20px; flex-wrap: wrap; }
+    .timeline-card {
+      flex: 1;
+      min-width: 220px;
+      background: white;
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+      border-top: 4px solid #2563eb;
+      text-align: center;
+    }
+    .timeline-card .time {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    .timeline-card .label {
+      font-size: 0.85rem;
+      color: #64748b;
+    }
+
+    /* Order Flow */
+    .flow {
+      background: white;
+      border-radius: 12px;
+      padding: 24px 28px;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    .flow-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .flow-item {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      padding: 5px 14px;
+      border-radius: 20px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .flow-arrow { color: #94a3b8; font-size: 1rem; }
+    .flow-note {
+      margin-top: 14px;
+      background: #fefce8;
+      border-left: 4px solid #eab308;
+      padding: 10px 16px;
+      border-radius: 6px;
+      font-size: 0.83rem;
+      color: #713f12;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 48px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      padding-bottom: 20px;
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .phase-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <h1>TiffinBox — Rebuild Roadmap</h1>
+    <p class="subtitle">School Management System · CodeIgniter → React + Laravel</p>
+    <div class="meta">
+      <span>Frontend: React 18 + Vite</span>
+      <span>Backend: Laravel 11</span>
+      <span>Database: MySQL</span>
+      <span>Auth: Laravel Sanctum</span>
+      <span>Date: June 2026</span>
+    </div>
+  </div>
+
+  <!-- Tech Stack -->
+  <div class="section">
+    <div class="section-title">Tech Stack</div>
+    <table>
+      <thead><tr><th>Layer</th><th>Technology</th></tr></thead>
+      <tbody>
+        <tr><td>Frontend</td><td>React 18 + Vite</td></tr>
+        <tr><td>UI Library</td><td>Tailwind CSS + shadcn/ui</td></tr>
+        <tr><td>State Management</td><td>Zustand + React Query (TanStack)</td></tr>
+        <tr><td>Backend</td><td>Laravel 11 (REST API)</td></tr>
+        <tr><td>Authentication</td><td>Laravel Sanctum (token-based)</td></tr>
+        <tr><td>Database</td><td>MySQL</td></tr>
+        <tr><td>PDF Generation</td><td>Laravel DomPDF</td></tr>
+        <tr><td>QR Code</td><td>react-qr-code (frontend)</td></tr>
+        <tr><td>File Upload</td><td>Laravel Storage (local / S3)</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Phases -->
+  <div class="section">
+    <div class="section-title">Development Phases</div>
+
+    <!-- Phase 1 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">1</div>
+        <h3>Project Setup & Architecture</h3>
+        <span class="duration">1 Week</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Laravel 11 project initialization & folder structure</li>
+            <li>MySQL database connection & environment setup</li>
+            <li>Laravel Sanctum installation & configuration</li>
+            <li>CORS configuration for React frontend</li>
+            <li>Standardize API response format (data, message, status)</li>
+            <li>Base API routes structure (api.php)</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>React + Vite project initialization</li>
+            <li>Tailwind CSS + shadcn/ui setup</li>
+            <li>Base layout (sidebar, topbar, content area)</li>
+            <li>React Router v6 setup with protected routes</li>
+            <li>Axios instance with interceptors (token injection, error handling)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 2 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">2</div>
+        <h3>Authentication Module</h3>
+        <span class="duration">3–4 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>User migration (id, type_id, full_name, user_name, password, email, mobile, status)</li>
+            <li>UserType migration & seeder (admin, teacher, accountant, librarian)</li>
+            <li>Login API → return Sanctum token</li>
+            <li>Register API with validation</li>
+            <li>Logout API (token revoke)</li>
+            <li>Auth middleware with role-based access</li>
+            <li>Password hashing with bcrypt (upgrade from MD5)</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Login page (username + password form)</li>
+            <li>Auth context / Zustand store</li>
+            <li>Token persist in localStorage</li>
+            <li>Auto-redirect if already logged in</li>
+            <li>Logout functionality</li>
+            <li>Role-based redirect after login</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 3 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">3</div>
+        <h3>School Settings Module</h3>
+        <span class="duration">3–4 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Schools CRUD API</li>
+            <li>Branches CRUD API</li>
+            <li>Batches CRUD API</li>
+            <li>Settings API (institute name, logo, contact)</li>
+            <li>Logo file upload endpoint</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>School info settings page</li>
+            <li>Branch management table</li>
+            <li>Batch / cohort management</li>
+            <li>Logo upload with preview</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 4 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">4</div>
+        <h3>Academic Structure</h3>
+        <span class="duration">1 Week</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Classes CRUD API</li>
+            <li>Sections CRUD API (linked to class)</li>
+            <li>Subjects CRUD API</li>
+            <li>Class Routine / Timetable CRUD API</li>
+            <li>Day of week seeder</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Class management table (create, edit, delete)</li>
+            <li>Section management (linked to class)</li>
+            <li>Subject management</li>
+            <li>Timetable builder (grid view — day vs time slot)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 5 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">5</div>
+        <h3>Student Management</h3>
+        <span class="duration">1–1.5 Weeks</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>student_details migration (name, DOB, gender, blood group, photo, guardian info, address)</li>
+            <li>student_info migration (class, section, roll, admission year, batch, status)</li>
+            <li>Student CRUD API with photo upload</li>
+            <li>QR code data endpoint</li>
+            <li>Filter API by class / section / batch / year</li>
+            <li>Student search API</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Student list (filterable, searchable, paginated table)</li>
+            <li>Multi-step Add/Edit student form (Personal → Guardian → Class → Photo)</li>
+            <li>Student detail view with QR code display</li>
+            <li>Download QR code as image</li>
+            <li>Student delete with confirmation dialog</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 6 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">6</div>
+        <h3>Employee Management</h3>
+        <span class="duration">1 Week</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Departments CRUD API</li>
+            <li>Designations CRUD API</li>
+            <li>Employees CRUD API with photo upload</li>
+            <li>Committee member flag support</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Department & designation management pages</li>
+            <li>Employee list with filter (department, designation)</li>
+            <li>Add / Edit employee form with photo upload</li>
+            <li>Employee detail view</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 7 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">7</div>
+        <h3>Attendance Module</h3>
+        <span class="duration">4–5 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Attendance migration (student_id, class_id, section_id, date, status)</li>
+            <li>Bulk attendance mark API (full class at once)</li>
+            <li>Get attendance by class / section / date</li>
+            <li>Attendance report API (monthly / weekly)</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Select class → section → date → student list auto-loads</li>
+            <li>Present / Absent / Leave toggle per student</li>
+            <li>Submit bulk attendance in one click</li>
+            <li>Attendance report view (calendar or table)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 8 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">8</div>
+        <h3>Examination Module</h3>
+        <span class="duration">1 Week</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Exams CRUD API (name, date)</li>
+            <li>Exam grades CRUD API (grade, min marks, max marks, GPA)</li>
+            <li>Exam results CRUD API (student_id, exam_id, subject_id, marks, comments)</li>
+            <li>Result filter by student / class / exam</li>
+            <li>Grade auto-calculate based on marks</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Exam list and create form</li>
+            <li>Grade scale setup page</li>
+            <li>Result entry form (class → student → subject → marks)</li>
+            <li>Result view / marksheet layout</li>
+            <li>Grade summary per student</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 9 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">9</div>
+        <h3>Accounting Module</h3>
+        <span class="duration">1 Week</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Expense categories CRUD API</li>
+            <li>Expenses CRUD API (title, amount, category, date)</li>
+            <li>Fee types CRUD API</li>
+            <li>Payments CRUD API (student fee collection)</li>
+            <li>Payment history API with filters</li>
+            <li>Monthly income vs expense summary endpoint</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Expense category management</li>
+            <li>Expense entry & list</li>
+            <li>Fee collection form (single & bulk student)</li>
+            <li>Payment history table with filters</li>
+            <li>Dashboard summary cards (income, expense, balance)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 10 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">10</div>
+        <h3>Library Module</h3>
+        <span class="duration">4–5 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Books CRUD API (title, author, ISBN, quantity)</li>
+            <li>Book issues CRUD API (issue_date, due_date, return_date)</li>
+            <li>Return book API</li>
+            <li>Overdue books list API</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Book inventory table (search by title / author)</li>
+            <li>Add / Edit book form</li>
+            <li>Issue book form (select student or staff)</li>
+            <li>Return book action</li>
+            <li>Overdue list with highlight</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 11 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">11</div>
+        <h3>Noticeboard Module</h3>
+        <span class="duration">2–3 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Notices CRUD API (title, description, created_by, status)</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Notice list page</li>
+            <li>Create / Edit notice form</li>
+            <li>Notice detail view</li>
+            <li>Latest 5 notices widget on dashboard</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 12 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">12</div>
+        <h3>Dashboard</h3>
+        <span class="duration">3–4 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Summary stat cards (total students, staff, monthly income, expense)</li>
+            <li>Latest notices widget</li>
+            <li>Quick action links</li>
+            <li>Role-based dashboard view (admin sees all, teacher sees limited)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 13 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">13</div>
+        <h3>PDF Reports</h3>
+        <span class="duration">3–4 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel DomPDF)</div>
+          <ul class="checklist">
+            <li>Student list PDF (by class / section)</li>
+            <li>Student admit card PDF</li>
+            <li>Exam marksheet / result card PDF</li>
+            <li>Payment receipt PDF</li>
+            <li>Attendance report PDF (monthly)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 14 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">14</div>
+        <h3>Role-Based Access Control (RBAC)</h3>
+        <span class="duration">3–4 Days</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend (Laravel)</div>
+          <ul class="checklist">
+            <li>Roles: admin, teacher, accountant, librarian</li>
+            <li>Laravel Gate / Policy per resource</li>
+            <li>Middleware to restrict routes by role</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend (React)</div>
+          <ul class="checklist">
+            <li>Route guard per role</li>
+            <li>Sidebar menu items show / hide by role</li>
+            <li>Action buttons (edit / delete) show / hide by permission</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Phase 15 -->
+    <div class="phase-card">
+      <div class="phase-header">
+        <div class="phase-number">15</div>
+        <h3>Testing & Polish</h3>
+        <span class="duration">1 Week</span>
+      </div>
+      <div class="phase-body">
+        <div class="sub-section">
+          <div class="sub-label">Backend</div>
+          <ul class="checklist">
+            <li>API validation on all endpoints (Laravel Form Requests)</li>
+            <li>Laravel Feature tests for critical APIs</li>
+            <li>Error handling (404, 403, 500 JSON responses)</li>
+          </ul>
+        </div>
+        <div class="sub-section">
+          <div class="sub-label">Frontend</div>
+          <ul class="checklist">
+            <li>Loading states (skeleton loaders)</li>
+            <li>Empty states (no data placeholders)</li>
+            <li>Form error display</li>
+            <li>Toast notifications (success / error)</li>
+            <li>Mobile responsive check</li>
+            <li>Cross-browser testing</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Module Summary Table -->
+  <div class="section">
+    <div class="section-title">Module Summary</div>
+    <table class="summary-table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Module</th>
+          <th>Key Deliverables</th>
+          <th>Duration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>Project Setup</td><td>Laravel init, DB, Sanctum, React + Vite, Routing</td><td><span class="badge">1 week</span></td></tr>
+        <tr><td>2</td><td>Authentication</td><td>Login/Register/Logout API, Login page, Auth store</td><td><span class="badge">3–4 days</span></td></tr>
+        <tr><td>3</td><td>School Settings</td><td>School/Branch/Batch API, Settings pages</td><td><span class="badge">3–4 days</span></td></tr>
+        <tr><td>4</td><td>Academic Structure</td><td>Class/Section/Subject/Routine, Timetable</td><td><span class="badge">1 week</span></td></tr>
+        <tr><td>5</td><td>Student Management</td><td>Student CRUD + Photo + QR, Multi-step form</td><td><span class="badge">1–1.5 weeks</span></td></tr>
+        <tr><td>6</td><td>Employee Management</td><td>Employee/Dept/Designation CRUD, Photo</td><td><span class="badge">1 week</span></td></tr>
+        <tr><td>7</td><td>Attendance</td><td>Bulk attendance API, Marking UI, Report</td><td><span class="badge">4–5 days</span></td></tr>
+        <tr><td>8</td><td>Examination</td><td>Exam/Grade/Result API, Result entry, Marksheet</td><td><span class="badge">1 week</span></td></tr>
+        <tr><td>9</td><td>Accounting</td><td>Expense/Payment API, Finance pages</td><td><span class="badge">1 week</span></td></tr>
+        <tr><td>10</td><td>Library</td><td>Book/Issue/Return API, Library UI</td><td><span class="badge">4–5 days</span></td></tr>
+        <tr><td>11</td><td>Noticeboard</td><td>Notice CRUD, Notice pages</td><td><span class="badge">2–3 days</span></td></tr>
+        <tr><td>12</td><td>Dashboard</td><td>Summary stats, Widgets, Role-based view</td><td><span class="badge">3–4 days</span></td></tr>
+        <tr><td>13</td><td>PDF Reports</td><td>DomPDF templates, Download buttons</td><td><span class="badge">3–4 days</span></td></tr>
+        <tr><td>14</td><td>RBAC</td><td>Gate/Policy, Route guards, UI permissions</td><td><span class="badge">3–4 days</span></td></tr>
+        <tr><td>15</td><td>Testing & Polish</td><td>Feature tests, Validation, UX polish</td><td><span class="badge">1 week</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Timeline -->
+  <div class="section">
+    <div class="section-title">Estimated Timeline</div>
+    <div class="timeline-cards">
+      <div class="timeline-card">
+        <div class="time">3–4 months</div>
+        <div class="label">Solo Developer</div>
+      </div>
+      <div class="timeline-card">
+        <div class="time">1.5–2 months</div>
+        <div class="label">2 Developers<br>(Frontend + Backend split)</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recommended Order -->
+  <div class="section">
+    <div class="section-title">Recommended Start Order</div>
+    <div class="flow">
+      <div class="flow-row">
+        <span class="flow-item">Phase 1: Setup</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Phase 2: Auth</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Phase 3: School Settings</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Phase 4: Academic Structure</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-arrow" style="margin-left:16px">↓</span>
+      </div>
+      <div class="flow-row">
+        <span class="flow-item">Phase 5: Students</span>
+        <span class="flow-arrow">+</span>
+        <span class="flow-item">Phase 6: Employees</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Phase 7–11: Feature Modules</span>
+        <span class="flow-arrow">→</span>
+        <span class="flow-item">Phase 12–15: Dashboard, PDF, RBAC, Polish</span>
+      </div>
+      <div class="flow-note">
+        Phase 3 & 4 must come before student/employee modules — class, section, branch, and batch are required foreign keys for student and attendance data.
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    TiffinBox School Management System — Rebuild Roadmap v1.0 &nbsp;|&nbsp; June 2026
+  </div>
+
+</div>
+</body>
+</html>
